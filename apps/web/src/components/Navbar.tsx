@@ -27,6 +27,7 @@ export function Navbar() {
           className="flex items-center gap-2"
           onClick={() => setOpen(false)}
         >
+          <img src="/images/logo.png" alt="GranX" className="h-8 w-auto" />
           <span className="font-bold text-xl text-brand-text tracking-tight">Gran<span className="text-brand-accent">X</span></span>
         </Link>
 
