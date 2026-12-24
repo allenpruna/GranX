@@ -3,12 +3,14 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
 import { useCart } from '../lib/cart';
 import { MiniCart } from './MiniCart';
+import { AuthModal } from './AuthModal';
 
 export function Navbar() {
-  const { user, logout } = useAuth();
+  const { user, logout, refresh } = useAuth();
   const { cart } = useCart();
   const [open, setOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -18,6 +20,11 @@ export function Navbar() {
   };
 
   const isAdmin = user?.role === 'admin';
+
+  const handleAuthClose = () => {
+    setAuthModalOpen(false);
+    refresh();
+  };
 
   return (
     <nav className="glass-panel border-b border-brand-border sticky top-0 z-40">
@@ -72,15 +79,15 @@ export function Navbar() {
               </svg>
             </button>
           ) : (
-            <Link
-              to="/login"
+            <button
+              onClick={() => setAuthModalOpen(true)}
               className="relative p-2 rounded-lg text-brand-muted hover:text-brand-text hover:bg-white/5 transition-colors"
               aria-label="Sign in"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
-            </Link>
+            </button>
           )}
           <button
             onClick={() => setDrawerOpen(true)}
@@ -107,6 +114,7 @@ export function Navbar() {
         </div>
       )}
       <MiniCart open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      <AuthModal open={authModalOpen} onClose={handleAuthClose} />
     </nav>
   );
 }
