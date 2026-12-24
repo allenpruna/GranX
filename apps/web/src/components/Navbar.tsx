@@ -27,9 +27,6 @@ export function Navbar() {
           className="flex items-center gap-2"
           onClick={() => setOpen(false)}
         >
-          <div className="w-8 h-8 rounded-xl border border-brand-accent/30 bg-brand-black flex items-center justify-center text-xs font-bold text-brand-accent tracking-widest">
-            GX
-          </div>
           <span className="font-bold text-xl text-brand-text tracking-tight">Gran<span className="text-brand-accent">X</span></span>
         </Link>
 
