@@ -28,7 +28,6 @@ export function Navbar() {
           onClick={() => setOpen(false)}
         >
           <img src="/images/logo.png" alt="GranX" className="h-8 w-auto" />
-          <span className="font-bold text-xl text-brand-text tracking-tight">Gran<span className="text-brand-accent">X</span></span>
         </Link>
 
         <div className="hidden md:flex items-center gap-8 text-sm font-medium">
@@ -114,10 +113,7 @@ export function Footer() {
       <div className="px-4 py-10 md:px-8 lg:px-10">
         <div className="flex flex-col lg:flex-row gap-8 justify-between items-start md:items-center">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg border border-brand-accent/30 bg-brand-black flex items-center justify-center text-[10px] font-bold text-brand-accent tracking-widest">
-              GX
-            </div>
-            <span className="font-bold text-lg text-brand-text tracking-tight">Gran<span className="text-brand-accent">X</span></span>
+            <img src="/images/logo.png" alt="GranX" className="h-7 w-auto" />
           </div>
           <p className="text-sm text-brand-muted max-w-sm">
             Premium smartphones with authentic warranty, secure shopping, and reliable support.
