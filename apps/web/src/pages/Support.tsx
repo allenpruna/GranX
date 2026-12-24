@@ -84,49 +84,59 @@ export default function Support() {
   }, [form, notify]);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 lg:px-8">
-      <div className="grid lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 space-y-8">
-          <h2 className="text-2xl font-bold text-brand-text mb-2">Contact support</h2>
-          <p className="text-brand-muted mb-6">Having trouble with an order or device? Submit a request and our team will help.</p>
+    <div className="max-w-6xl mx-auto px-4 py-12 lg:px-8">
+      <section className="mb-16">
+        <div className="text-center max-w-2xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-brand-text mb-4">Need help?</h2>
+          <p className="text-brand-muted text-lg max-w-xl mx-auto">
+            Having trouble with an order or device? Submit a request below, or browse our frequently asked questions.
+          </p>
+        </div>
+      </section>
 
+      <div className="grid lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-7 space-y-8">
           {submitted ? (
-            <div className="rounded-xl border border-brand-accent/30 bg-brand-accent/5 p-6">
-              <div className="flex items-start gap-3 mb-4">
-                <span className="text-brand-accent text-2xl">✔</span>
+            <div className="rounded-3xl border border-brand-accent/30 bg-brand-accent/5 p-8 md:p-12">
+              <div className="flex items-start gap-4 mb-6">
+                <span className="text-brand-accent text-3xl">✔</span>
                 <div>
-                  <h3 className="font-semibold text-brand-text">Request received</h3>
+                  <h3 className="text-xl font-bold text-brand-text mb-2">Request received</h3>
                   <p className="text-sm text-brand-muted">Your support ticket reference is <span className="font-mono text-brand-accent">{submitted.ticketNo}</span>. Keep it for future correspondence.</p>
                 </div>
               </div>
               <p className="text-brand-muted">We’ll review your request and reply by email as soon as possible.</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5 rounded-xl border border-brand-border bg-brand-panel p-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <form onSubmit={handleSubmit} className="rounded-3xl border border-brand-border bg-brand-panel p-6 md:p-8 space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <Input label="Full name" error={errors.name} required value={form.name} onChange={(e) => handleChange('name', e.target.value)} />
                 <Input label="Email address" error={errors.email} required type="email" value={form.email} onChange={(e) => handleChange('email', e.target.value)} />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <Input label="Contact number" error={errors.phone} required value={form.phone} onChange={(e) => handleChange('phone', e.target.value)} />
-                <label className="label">Support category</label>
-                <select value={form.category} onChange={(e) => handleChange('category', e.target.value)} className="input w-full">
-                  {CATEGORIES.map((c) => (
-                    <option key={c} value={c}>{c}</option>
-                  ))}
-                </select>
+                <div>
+                  <p className="label">Support category</p>
+                  <select value={form.category} onChange={(e) => handleChange('category', e.target.value)} className="input w-full">
+                    {CATEGORIES.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
               </div>
               <Input label="Phone model (optional)" value={form.model} onChange={(e) => handleChange('model', e.target.value)} />
               <Input label="Order number (optional)" value={form.orderNumber} onChange={(e) => handleChange('orderNumber', e.target.value)} />
               <Input label="Subject" error={errors.subject} required value={form.subject} onChange={(e) => handleChange('subject', e.target.value)} />
-              <FieldLabel>Detailed description</FieldLabel>
-              <textarea
-                className="input w-full min-h-[120px] resize-y"
-                value={form.description}
-                onChange={(e) => handleChange('description', e.target.value)}
-              />
-              {errors.description && <p className="mt-1 text-xs text-rose-400">{errors.description}</p>}
-              <Button type="submit" variant="primary" disabled={submitting}>
+              <div>
+                <p className="label">Detailed description</p>
+                <textarea
+                  className="input w-full min-h-[140px] resize-y"
+                  value={form.description}
+                  onChange={(e) => handleChange('description', e.target.value)}
+                />
+                {errors.description && <p className="mt-1 text-xs text-rose-400">{errors.description}</p>}
+              </div>
+              <Button type="submit" variant="primary" disabled={submitting} className="w-full">
                 {submitting ? 'Submitting…' : 'Submit request'}
               </Button>
             </form>
@@ -135,12 +145,12 @@ export default function Support() {
 
         <div className="lg:col-span-5 space-y-8">
           <div>
-            <h2 className="text-2xl font-bold text-brand-text mb-3">Frequently asked questions</h2>
-            <p className="text-brand-muted">Answers are maintained by our administrators.</p>
+            <h3 className="text-xl font-bold text-brand-text mb-4">Frequently asked questions</h3>
+            <p className="text-brand-muted text-sm">Answers are maintained by our administrators.</p>
           </div>
           <div className="space-y-3">
             {faqs.map((faq) => (
-              <div key={faq.id} className="rounded-xl border border-brand-border bg-brand-panel overflow-hidden">
+              <div key={faq.id} className="rounded-2xl border border-brand-border bg-brand-panel overflow-hidden">
                 <button
                   onClick={() => setOpenFaq(openFaq === faq.id ? null : faq.id)}
                   className="flex w-full items-center justify-between px-5 py-4 text-left font-semibold text-brand-text hover:bg-white/5 transition-colors"
@@ -149,22 +159,18 @@ export default function Support() {
                   <span className={`${openFaq === faq.id ? 'rotate-180' : ''} transition-transform`}>▾</span>
                 </button>
                 {openFaq === faq.id && (
-                  <div className="px-5 pb-5 text-brand-muted text-sm leading-relaxed">{faq.answer}</div>
+                  <div className="px-5 pb-5 text-brand-muted text-sm leading-relaxed border-t border-brand-border/50">{faq.answer}</div>
                 )}
               </div>
             ))}
           </div>
-          <div className="rounded-xl border border-brand-border bg-brand-black/30 p-5">
-            <h4 className="font-semibold text-brand-text mb-2">Need more help?</h4>
-            <p className="text-sm text-brand-muted mb-3">Log in to view or update your support tickets.</p>
+          <div className="rounded-3xl border border-brand-border bg-brand-black/30 p-6 md:p-8">
+            <h4 className="font-semibold text-brand-text mb-3">Need more help?</h4>
+            <p className="text-sm text-brand-muted mb-6">Log in to view or update your support tickets.</p>
             <Link to="/account" className="btn-secondary w-full text-center">Go to account</Link>
           </div>
         </div>
       </div>
     </div>
   );
-}
-
-function FieldLabel({ children }: { children: React.ReactNode }) {
-  return <p className="label">{children}</p>;
 }

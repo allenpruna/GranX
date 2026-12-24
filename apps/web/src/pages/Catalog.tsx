@@ -116,11 +116,30 @@ export default function Catalog() {
     name: 'Alphabetical',
   };
 
+  const activeFilterCount = [
+    filters.brand, filters.storage, filters.ram, filters.minPrice, filters.maxPrice,
+    filters.availability !== 'all' ? '1' : '', filters.newArrivals ? '1' : '', filters.bestSellers ? '1' : ''
+  ].filter(Boolean).length;
+
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 lg:px-8">
-      <section className="mb-10">
-        <SectionTitle title="Product Catalog" subtitle="Browse our smartphone lineup and configure your next device." />
-        <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3 mb-6">
+    <div className="max-w-7xl mx-auto px-4 py-10 lg:px-8">
+      <section className="mb-12">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <SectionTitle title="Product Catalog" subtitle="Browse our smartphone lineup and configure your next device." />
+          </div>
+          <button
+            onClick={() => setFiltersOpen(!filtersOpen)}
+            className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${filtersOpen ? 'bg-brand-accent/10 text-brand-accent border border-brand-accent/20' : 'border border-brand-border/50 bg-white/5 text-brand-muted hover:text-brand-text'}`}
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2m-14 12a1 1 0 01-1-1v2a1 1 0 001 1h12a1 1 0 001-1v-2a1 1 0 01-1-1H6a1 1 0 00-1 1v2a1 1 0 001 1zm16-4V8m0 0l-4 4m4-4l4-4" />
+            </svg>
+            Filters {activeFilterCount > 0 ? <span className="ml-1 w-2 h-2 rounded-full bg-brand-accent" /> : null}
+          </button>
+        </div>
+
+        <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3 mb-8">
           <Input
             name="q"
             placeholder="Search by brand, model, or keyword…"
@@ -130,9 +149,9 @@ export default function Catalog() {
           <Button type="submit" variant="primary">Search</Button>
         </form>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <aside className="lg:col-span-3 space-y-6">
-            <div className="space-y-5">
+        {filtersOpen && (
+          <div className="rounded-2xl border border-brand-border bg-brand-panel p-6 mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
               <div>
                 <p className="text-xs font-semibold text-brand-text uppercase tracking-wider mb-3">Brand</p>
                 <div className="space-y-2">
@@ -175,6 +194,8 @@ export default function Catalog() {
                   ))}
                 </div>
               </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
               <div>
                 <p className="text-xs font-semibold text-brand-text uppercase tracking-wider mb-3">Price range</p>
                 <div className="grid grid-cols-2 gap-3">
@@ -206,79 +227,80 @@ export default function Catalog() {
                   ))}
                 </div>
               </div>
-              <div className="flex items-start gap-2 pt-2">
-                <input
-                  id="newArrivals"
-                  type="checkbox"
-                  checked={filters.newArrivals}
-                  onChange={() => handleChange('newArrivals', !filters.newArrivals)}
-                  className="rounded border-brand-border bg-brand-black text-brand-accent focus:ring-brand-accent"
-                />
-                <label htmlFor="newArrivals" className="text-sm text-brand-muted cursor-pointer select-none">
-                  New arrivals
-                </label>
-              </div>
-              <div className="flex items-start gap-2 pt-2">
-                <input
-                  id="bestSellers"
-                  type="checkbox"
-                  checked={filters.bestSellers}
-                  onChange={() => handleChange('bestSellers', !filters.bestSellers)}
-                  className="rounded border-brand-border bg-brand-black text-brand-accent focus:ring-brand-accent"
-                />
-                <label htmlFor="bestSellers" className="text-sm text-brand-muted cursor-pointer select-none">
-                  Best sellers
-                </label>
+              <div className="flex flex-col">
+                <div className="flex items-start gap-2 pt-2">
+                  <input
+                    id="newArrivals"
+                    type="checkbox"
+                    checked={filters.newArrivals}
+                    onChange={() => handleChange('newArrivals', !filters.newArrivals)}
+                    className="rounded border-brand-border bg-brand-black text-brand-accent focus:ring-brand-accent"
+                  />
+                  <label htmlFor="newArrivals" className="text-sm text-brand-muted cursor-pointer select-none">
+                    New arrivals
+                  </label>
+                </div>
+                <div className="flex items-start gap-2 pt-2">
+                  <input
+                    id="bestSellers"
+                    type="checkbox"
+                    checked={filters.bestSellers}
+                    onChange={() => handleChange('bestSellers', !filters.bestSellers)}
+                    className="rounded border-brand-border bg-brand-black text-brand-accent focus:ring-brand-accent"
+                  />
+                  <label htmlFor="bestSellers" className="text-sm text-brand-muted cursor-pointer select-none">
+                    Best sellers
+                  </label>
+                </div>
               </div>
             </div>
-            <div className="flex gap-2">
-              <Button variant="secondary" onClick={() => setFilters({ q: '', brand: '', storage: '', ram: '', minPrice: '', maxPrice: '', availability: 'all', newArrivals: false, bestSellers: false, sort: 'featured' })}>Reset</Button>
+            <div className="flex gap-3 pt-4">
+              <Button variant="secondary" onClick={() => setFilters({ q: '', brand: '', storage: '', ram: '', minPrice: '', maxPrice: '', availability: 'all', newArrivals: false, bestSellers: false, sort: 'featured' })}>Reset all</Button>
+              <Button variant="ghost" onClick={() => setFiltersOpen(false)}>Close filters</Button>
             </div>
-          </aside>
+          </div>
+        )}
 
-          <div className="lg:col-span-9">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
-              <div>
-                <p className="text-sm text-brand-muted">
-                  {data?.total ?? 0} product{data?.total !== 1 ? 's' : ''} found
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-brand-muted">Sort by</span>
-                <select
-                  value={filters.sort}
-                  onChange={(e) => handleChange('sort', e.target.value)}
-                  className="input border-brand-border bg-brand-black text-xs"
-                >
-                  {Object.entries(sortLabels).map(([value, label]) => (
-                    <option key={value} value={value}>{label}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {loading ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-                {[0, 1, 2, 3, 5, 6, 7, 8].map((i) => <ProductCardSkeleton key={i} />)}
-              </div>
-            ) : data?.products.length === 0 ? (
-              <EmptyState
-                title="No products found"
-                description="Try adjusting your filters or search terms."
-                action={<Button variant="secondary" onClick={() => setFilters({ q: '', brand: '', storage: '', ram: '', minPrice: '', maxPrice: '', availability: 'all', newArrivals: false, bestSellers: false, sort: 'featured' })}>Clear filters</Button>}
-              />
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-                {(data?.products ?? []).map((p: any) => (
-                  <ProductCard key={p.id} product={p} onAdd={(variantId) => {
-                    if (!user) { navigate(`/login?next=/product/${p.id}`); return; }
-                    addItem(variantId, 1).catch(() => {});
-                  }} />
-                ))}
-              </div>
-            )}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
+          <div>
+            <p className="text-sm text-brand-muted">
+              {data?.total ?? 0} product{data?.total !== 1 ? 's' : ''} found
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-brand-muted">Sort by</span>
+            <select
+              value={filters.sort}
+              onChange={(e) => handleChange('sort', e.target.value)}
+              className="input border-brand-border bg-brand-black text-xs"
+            >
+              {Object.entries(sortLabels).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
+            </select>
           </div>
         </div>
+
+        {loading ? (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+            {[0, 1, 2, 3, 5, 6, 7, 8].map((i) => <ProductCardSkeleton key={i} />)}
+          </div>
+        ) : data?.products.length === 0 ? (
+          <EmptyState
+            title="No products found"
+            description="Try adjusting your filters or search terms."
+            action={<Button variant="secondary" onClick={() => setFilters({ q: '', brand: '', storage: '', ram: '', minPrice: '', maxPrice: '', availability: 'all', newArrivals: false, bestSellers: false, sort: 'featured' })}>Clear filters</Button>}
+          />
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+            {(data?.products ?? []).map((p: any) => (
+              <ProductCard key={p.id} product={p} onAdd={(variantId) => {
+                if (!user) { navigate(`/login?next=/product/${p.id}`); return; }
+                addItem(variantId, 1).catch(() => {});
+              }} />
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );
