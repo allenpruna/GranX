@@ -87,12 +87,12 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={onClose}
       />
       {/* Modal */}
       <div
-        className="relative w-full max-w-md mx-auto px-4 py-12"
+        className="relative z-10 w-full max-w-md mx-auto"
         role="dialog"
         aria-modal="true"
       >
