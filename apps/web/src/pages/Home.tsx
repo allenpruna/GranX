@@ -19,6 +19,8 @@ export interface Product {
   stock: number;
   status: string;
   variantCount: number;
+  basePrice?: number | null;
+  discountPrice?: number | null;
   variants: Array<{ id: string; storage: string; color: string; price: number; stock: number; active: boolean }>;
 }
 

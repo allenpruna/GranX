@@ -14,6 +14,8 @@ export interface ProductCardProps {
     stock: number;
     status: string;
     variantCount: number;
+    basePrice?: number | null;
+    discountPrice?: number | null;
     variants: Array<{ id: string; storage: string; color: string; price: number; stock: number; active: boolean }>;
   };
   onAdd?: (variantId: string) => void;
@@ -23,8 +25,11 @@ export interface ProductCardProps {
 export function ProductCard({ product, onAdd, compact = false }: ProductCardProps) {
   const firstVariant = product.variants[0];
   const available = product.status === 'active' && product.stock > 0 && firstVariant?.stock > 0;
-  const price = firstVariant?.price ?? product.minPrice ?? 0;
-  const original = product.minPrice != null && price < product.minPrice ? product.minPrice : null;
+  const base = product.basePrice ?? null;
+  const discount = product.discountPrice ?? null;
+  const hasDiscount = base != null && discount != null && discount < base;
+  const price = hasDiscount && discount != null ? discount : (firstVariant?.price ?? product.minPrice ?? 0);
+  const original = base != null && base > price ? base : null;
 
   return (
     <article className="card group cursor-pointer">
