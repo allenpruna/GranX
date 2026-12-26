@@ -106,7 +106,6 @@ export default function Home() {
   return (
     <div className="relative">
       <section className="relative pt-24 pb-32 px-4 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-[url('/images/hero.svg')] bg-center bg-no-repeat bg-contain opacity-20" />
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-brand-accent/20 bg-brand-accent/10 px-3 py-1 text-[11px] font-bold text-brand-accent uppercase tracking-wider">
