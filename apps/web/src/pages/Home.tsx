@@ -139,16 +139,30 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="relative h-[600px] w-full flex items-center justify-center">
+          <div
+            className="relative h-[600px] w-full flex items-center justify-center"
+            onMouseMove={(e) => {
+              const el = e.currentTarget;
+              const rect = el.getBoundingClientRect();
+              const x = (e.clientX - rect.left) / rect.width - 0.5;
+              const y = (e.clientY - rect.top) / rect.height - 0.5;
+              const img = el.querySelector('img');
+              if (img) {
+                (img as HTMLElement).style.transform = `translate3d(${x * 24}px, ${y * 24}px, 0) scale(${1 + Math.min(Math.abs(x) + Math.abs(y), 1) * 0.08})`;
+              }
+            }}
+            onMouseLeave={(e) => {
+              const img = e.currentTarget.querySelector('img');
+              if (img) (img as HTMLElement).style.transform = 'translate3d(0,0,0) scale(1)';
+            }}
+          >
             <img
               src="/images/products/GranXInfinite.png"
               alt="GranX Infinite"
-              className="relative z-10 w-full max-w-lg md:max-w-xl self-center drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] animate-float transition-transform duration-700 hover:scale-105"
+              className="relative z-10 w-full max-w-lg md:max-w-xl self-center will-change-transform drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)]"
               loading="eager"
+              draggable={false}
             />
-            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3 px-5 py-3 rounded-full border border-brand-border bg-brand-panel/95 backdrop-blur text-sm font-medium text-brand-text shadow-panel ring-1 ring-brand-border/50">
-              <span className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" /> Starting at {currency(price)}
-            </div>
           </div>
         </div>
       </section>
