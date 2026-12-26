@@ -37,7 +37,7 @@ export function Navbar() {
   };
 
   return (
-    <nav className={`sticky top-0 z-40 transition-all duration-300 ${heroMode ? '' : 'glass-panel border-b border-brand-border'}`}>
+    <nav className={`sticky top-0 z-40 border-b transition-colors duration-300 ${heroMode ? 'border-transparent' : 'border-brand-border glass-panel'}`}>
       <div className={`flex items-center justify-between px-4 transition-all duration-300 md:px-6 lg:px-8 ${heroMode ? 'py-4' : 'py-2'}`}>
         <Link
           to="/"

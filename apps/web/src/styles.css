@@ -22,7 +22,7 @@
     @apply text-brand-text font-glacial tracking-tight;
   }
   .glass-panel {
-    background: linear-gradient(180deg, rgba(21, 25, 33, 0.7), rgba(14, 17, 21, 0.7));
+    background-color: rgba(17, 20, 25, 0.8);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
