@@ -23,9 +23,8 @@
     <radialGradient id="back-grad-p1" cx="50%" cy="50%" r="45%"><stop offset="0%" stop-color="#38e1ff1a" /><stop offset="45%" stop-color="#00000000" /><stop offset="100%" stop-color="#00000000" /></radialGradient>
     <linearGradient id="bodyglow-p1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38e1ff10" /><stop offset="50%" stop-color="#38e1ff05" /><stop offset="100%" stop-color="#00000000" /></linearGradient>
   </defs>
-  <rect width="1000" height="1000" fill="#07080a"/>
   <ellipse cx="500" cy="550" rx="420" ry="340" fill="#38e1ff0a"/>
-  <rect width="1000" height="1000" fill="url(#bodyGlow)"/>
+  <rect width="1000" height="1000" fill="url(#bodyglow-p1)"/>
   <use href="#shadow" x="270" y="100" width="460" height="860" fill="url(#shadow)" opacity="0.35"/>
   <g transform="translate(270,100)">
     <rect x="0" y="0" width="460" height="860" rx="92" />
