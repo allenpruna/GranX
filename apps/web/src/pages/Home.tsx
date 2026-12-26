@@ -140,18 +140,12 @@ export default function Home() {
             </div>
           </div>
           <div className="relative h-[600px] w-full flex items-center justify-center">
-            {heroProduct ? (
-              <img
-                src={heroProduct.imageUrl}
-                alt={heroProduct.name}
-                className="relative z-10 w-full max-w-xs md:max-w-lg self-center filter drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] animate-float transition-transform duration-700 hover:scale-105"
-                loading="eager"
-              />
-            ) : (
-              <div className="w-80 h-[720px] rounded-3xl border border-brand-border bg-brand-panel flex items-center justify-center text-brand-muted text-lg">
-                Featured device
-              </div>
-            )}
+            <img
+              src="/images/products/GranXInfinite.png"
+              alt="GranX Infinite"
+              className="relative z-10 w-full max-w-lg md:max-w-xl self-center drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] animate-float transition-transform duration-700 hover:scale-105"
+              loading="eager"
+            />
             <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3 px-5 py-3 rounded-full border border-brand-border bg-brand-panel/95 backdrop-blur text-sm font-medium text-brand-text shadow-panel ring-1 ring-brand-border/50">
               <span className="w-2 h-2 rounded-full bg-brand-accent animate-pulse" /> Starting at {currency(price)}
             </div>
