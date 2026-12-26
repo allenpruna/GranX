@@ -38,6 +38,11 @@ export const api = {
   put: (path: string, body?: unknown) => request(path, { method: 'PUT', body: body ? JSON.stringify(body) : undefined }),
   patch: (path: string, body?: unknown) => request(path, { method: 'PATCH', body: body ? JSON.stringify(body) : undefined }),
   del: (path: string) => request(path, { method: 'DELETE' }),
+  upload: (path: string, file: File) => {
+    const form = new FormData();
+    form.append('image', file);
+    return request(path, { method: 'POST', body: form });
+  },
 };
 
 export function currency(value: number) {

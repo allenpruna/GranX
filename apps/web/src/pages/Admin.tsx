@@ -136,6 +136,14 @@ export default function Admin() {
   // Product editor
   if (editingProduct) {
 
+    const uploadImage = async (file: File) => {
+      try {
+        const d: any = await api.upload('/admin/upload', file);
+        setForm((p: any) => ({ ...p, imageUrl: d.url, images: d.url }));
+        notify('Image uploaded.', 'success');
+      } catch (err: any) { notify(err.message || 'Upload failed', 'error'); }
+    };
+
     const saveProduct = async () => {
       setSaving(true);
       try {
@@ -204,7 +212,14 @@ export default function Admin() {
             <Input label="Product name" required value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} />
             <Input label="Brand" required value={form.brand} onChange={(e) => setForm((p) => ({ ...p, brand: e.target.value }))} />
             <Input label="Category" required value={form.category} onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))} />
-            <Input label="Main image URL" required value={form.imageUrl} onChange={(e) => setForm((p) => ({ ...p, imageUrl: e.target.value }))} />
+            <div>
+              <Input label="Main image URL" required value={form.imageUrl} onChange={(e) => setForm((p) => ({ ...p, imageUrl: e.target.value }))} />
+              <label className="flex items-center justify-center w-full mt-2 cursor-pointer gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors border border-brand-border/50 bg-white/5 text-brand-muted hover:text-brand-text hover:bg-brand-accent/10">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                Upload image
+                <input type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadImage(f); e.target.value = ''; }} />
+              </label>
+            </div>
           </div>
           <Input label="Image URLs (one per line)" value={form.images} onChange={(e) => setForm((p) => ({ ...p, images: e.target.value }))} className="min-h-[100px]" />
           <Input label="Description" required value={form.description} onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))} className="min-h-[80px]" />

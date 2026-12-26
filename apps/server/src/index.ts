@@ -54,6 +54,8 @@ app.use('/api/faqs', supportRoutes(db, true));
 app.get('/api/health', (_req, res) => res.json({ ok: true, name: 'granx', version: '1.0.0' }));
 
 const webDist = process.env.WEB_DIST || require('path').resolve(__dirname, '../../web/dist');
+const uploadsDir = require('path').resolve(process.cwd(), 'uploads');
+app.use('/uploads', express.static(uploadsDir));
 app.use('/assets', express.static(require('path').resolve(webDist, 'assets'), { immutable: true, maxAge: '1y' }));
 app.use(express.static(webDist));
 

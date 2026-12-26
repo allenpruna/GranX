@@ -2,8 +2,16 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { DatabaseSync } from 'node:sqlite';
 import { requireAuth, requireAdmin } from '../auth';
+import multer from 'multer';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
 
 const router = Router();
+
+const UPLOAD_DIR = path.join(process.cwd(), 'uploads');
+if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+const upload = multer({ storage: multer.diskStorage({ destination: (_req, _file, cb) => cb(null, UPLOAD_DIR), filename: (_req, file, cb) => cb(null, `${crypto.randomUUID()}${path.extname(file.originalname).toLowerCase()}`) }), limits: { fileSize: 5 * 1024 * 1024 } });
 
 export default function adminRoutes(db: DatabaseSync) {
   router.use(requireAuth(db));
@@ -529,6 +537,14 @@ router.get('/stats', (_req, res) => {
     }
     (db as any).prepare('DELETE FROM faqs WHERE id = ?').run(req.params.id);
     return res.json({ ok: true });
+  });
+
+  router.post('/upload', upload.single('image'), (req, res) => {
+    if (!req.file) {
+      return res.status(400).json({ error: 'No image file provided', status: 400 });
+    }
+    const url = `/uploads/${req.file.filename}`;
+    return res.status(201).json({ url });
   });
 
   return router;
