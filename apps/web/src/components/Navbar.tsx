@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
 import { useCart } from '../lib/cart';
@@ -13,6 +13,16 @@ export function Navbar() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const heroMode = location.pathname === '/' && !scrolled;
 
   const handleLogout = async () => {
     await logout();
@@ -27,14 +37,14 @@ export function Navbar() {
   };
 
   return (
-    <nav className="glass-panel border-b border-brand-border sticky top-0 z-40">
-      <div className="flex items-center justify-between px-4 py-3 md:px-6 lg:px-8">
+    <nav className={`sticky top-0 z-40 transition-all duration-300 ${heroMode ? '' : 'glass-panel border-b border-brand-border'}`}>
+      <div className={`flex items-center justify-between px-4 transition-all duration-300 md:px-6 lg:px-8 ${heroMode ? 'py-4' : 'py-2'}`}>
         <Link
           to="/"
           className="flex items-center gap-2"
           onClick={() => setOpen(false)}
         >
-          <img src="/images/logo.png" alt="GranX" className="h-8 w-auto" />
+          <img src="/images/logo.png" alt="GranX" className={`w-auto transition-all duration-300 ${heroMode ? 'h-9' : 'h-7'}`} />
         </Link>
 
         <div className="hidden md:flex items-center gap-8 text-sm font-medium">
