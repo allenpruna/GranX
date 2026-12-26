@@ -32,8 +32,8 @@ export function ProductCard({ product, onAdd, compact = false }: ProductCardProp
   const original = base != null && base > price ? base : null;
 
   return (
-    <article className="card group cursor-pointer">
-      <div className="relative h-64 overflow-hidden bg-brand-black/30">
+    <article className="card group cursor-pointer flex flex-col">
+      <div className="relative h-64 flex-none overflow-hidden bg-brand-black/30">
         <img
           src={product.imageUrl}
           alt={product.name}
@@ -50,7 +50,7 @@ export function ProductCard({ product, onAdd, compact = false }: ProductCardProp
           {product.brand}
         </span>
       </div>
-      <div className="p-4">
+      <div className="flex flex-1 flex-col p-4">
         <div className="flex items-baseline gap-2 mb-1">
           <span className="text-xs font-medium text-brand-muted uppercase tracking-wider">{product.brand}</span>
           {product.isNew && (
@@ -77,7 +77,7 @@ export function ProductCard({ product, onAdd, compact = false }: ProductCardProp
             ))}
           </div>
         )}
-        <div className="mt-4 flex items-center justify-between">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs text-brand-muted">{available ? 'In stock' : 'Unavailable'}</span>
           <button
             onClick={(e) => {
@@ -85,7 +85,7 @@ export function ProductCard({ product, onAdd, compact = false }: ProductCardProp
               if (onAdd && firstVariant) onAdd(firstVariant.id);
             }}
             disabled={!available || !firstVariant}
-            className="btn-primary disabled:opacity-40"
+            className="btn-primary disabled:opacity-40 w-full sm:w-auto"
           >
             Add to Cart
           </button>
