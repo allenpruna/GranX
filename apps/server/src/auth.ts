@@ -28,7 +28,7 @@ export function generateToken(user: SessionUser): string {
 export function setSessionCookie(res: Response, token: string) {
   res.cookie(COOKIE_NAME, token, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: IS_PROD ? 'none' : 'lax',
     secure: IS_PROD,
     path: '/',
     maxAge: 7 * 24 * 60 * 60 * 1000,
@@ -36,7 +36,7 @@ export function setSessionCookie(res: Response, token: string) {
 }
 
 export function clearSessionCookie(res: Response) {
-  res.clearCookie(COOKIE_NAME, { path: '/', sameSite: 'lax', secure: IS_PROD });
+  res.clearCookie(COOKIE_NAME, { path: '/', sameSite: IS_PROD ? 'none' : 'lax', secure: IS_PROD });
 }
 
 function getUserFromToken(token: string): SessionUser | null {

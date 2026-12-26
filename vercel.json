@@ -3,5 +3,8 @@
   "buildCommand": "npm --workspace=@granx/web run build",
   "installCommand": "npm install",
   "outputDirectory": "apps/web/dist",
-  "regions": ["iad1"]
+  "regions": ["iad1"],
+  "env": {
+    "VITE_API_URL": "https://granxweb-production.up.railway.app"
+  }
 }
