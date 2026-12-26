@@ -1,4 +1,5 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useAuth } from '../lib/auth';
 import { useToast } from '../lib/toast';
 import { Button } from './Button';
@@ -81,10 +82,17 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
     }
   }, [register, regForm, onClose, onAuthenticated, notify, validateReg]);
 
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [open, onClose]);
+
   if (!open) return null;
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
+  return createPortal(
+    <div className="fixed inset-0 z-[60] flex items-center justify-center">
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -178,7 +186,7 @@ export function AuthModal({ open, onClose, onAuthenticated }: AuthModalProps) {
         </div>
       </div>
     </div>
-  );
+  , document.body);
 }
 
 function LinkToRegister({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
