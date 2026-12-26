@@ -16,17 +16,11 @@ export default function Home() {
   const { addItem } = useCart();
   const navigate = useNavigate();
   const [featured, setFeatured] = useState<Product[]>([]);
-  const [bestSellers, setBestSellers] = useState<Product[]>([]);
-  const [newArrivals, setNewArrivals] = useState<Product[]>([]);
-  const [brands, setBrands] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
   const fetchPage = useCallback(async () => {
     setLoading(true);
     setFeatured(staticProducts);
-    setBestSellers(staticProducts);
-    setNewArrivals(staticProducts.filter((p) => p.isNew));
-    setBrands(['GranX']);
     setLoading(false);
   }, []);
 
@@ -145,23 +139,38 @@ export default function Home() {
       </section>
 
       {renderSection('Featured Products', 'Our most recommended devices right now.', featured, '/catalog?sort=featured')}
-      {renderSection('Best Sellers', 'Customer favorites, proven and popular.', bestSellers, '/catalog?sort=best_selling')}
-      {renderSection('New Arrivals', 'Recently added to the GranX catalog.', newArrivals, '/catalog?newArrivals=true')}
 
       <section className="mb-20 px-4 lg:px-8">
-        <SectionTitle title="Featured Brands" />
-        <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-10 items-center">
-          {brands.length === 0 ? (
-            <span className="col-span-full text-brand-muted">Loading brands…</span>
-          ) : (
-            brands.map((brand) => (
-              <div key={brand} className="flex flex-col items-center gap-3 group cursor-pointer" onClick={() => navigate(`/catalog?brand=${brand}`)}>
-                <div className="w-24 h-12 rounded-xl border border-brand-border/50 bg-white/5 flex items-center justify-center text-xs font-medium text-brand-muted group-hover:border-brand-accent/50 group-hover:bg-brand-accent/5 transition-colors">
-                  {brand}
-                </div>
+        <SectionTitle title="Explore by Category" subtitle="Find the right device for how you use it." />
+        <div className="grid grid-cols-2 gap-6">
+          {[
+            { title: 'Smartphones', text: 'Flagship, everyday, and foldable devices.', to: '/catalog' },
+            { title: 'Tablets', text: 'Large-screen devices for work and streaming.', to: '/catalog' },
+          ].map((cat) => (
+            <Link key={cat.title} to={cat.to} className="group rounded-2xl border border-brand-border bg-brand-panel p-8 transition-colors hover:border-brand-accent/50">
+              <h4 className="text-xl font-semibold text-brand-text mb-2 group-hover:text-brand-accent">{cat.title}</h4>
+              <p className="text-sm text-brand-muted">{cat.text}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mb-20 px-4 lg:px-8">
+        <SectionTitle title="Customer Reviews" subtitle="Real feedback from people who live with GranX devices." />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { name: 'Marcus L.', rating: 5, text: 'Build quality and battery life are exactly as advertised. Support answered within a day.' },
+            { name: 'Priya S.', rating: 5, text: 'Setup was instant and the display is stunning. Easily my new daily driver.' },
+            { name: 'Tom K.', rating: 4, text: 'Great value for the price. Would buy again for my travel setup.' },
+          ].map((review) => (
+            <div key={review.name} className="rounded-2xl border border-brand-border bg-brand-panel p-6">
+              <div className="flex items-center gap-1 text-brand-accent mb-3">
+                {Array.from({ length: review.rating }).map((_, i) => <span key={i}>★</span>)}
               </div>
-            ))
-          )}
+              <p className="text-sm text-brand-text leading-relaxed mb-4">“{review.text}”</p>
+              <p className="text-xs font-medium text-brand-muted">{review.name}</p>
+            </div>
+          ))}
         </div>
       </section>
 
