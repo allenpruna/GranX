@@ -170,7 +170,7 @@ router.get('/stats', (_req, res) => {
        WHERE (? = '' OR LOWER(p.name) LIKE LOWER('%' || ? || '%') OR LOWER(p.brand) LIKE LOWER('%' || ? || '%'))
        AND (? IS NULL OR p.status = ?)
        ORDER BY p.created_at DESC`
-    ).all([q, q, q, status, status]) as Array<{
+    ).all(...[q, q, q, status, status]) as Array<{
       id: string; name: string; brand: string; image_url: string; base_price: number; discount_price: number | null;
       status: string; featured: number; best_seller: number; is_new: number; stock: number; variant_count: number;
       min_price: number | null; max_price: number | null;
@@ -376,7 +376,7 @@ router.get('/stats', (_req, res) => {
        WHERE (? = '' OR o.order_number LIKE '%' || ? || '%' OR LOWER(u.name) LIKE LOWER('%' || ? || '%') OR LOWER(u.email) LIKE LOWER('%' || ? || '%'))
        AND (? IS NULL OR o.status = ?)
        ORDER BY o.created_at DESC`
-    ).all([q, q, q, q, status, status]) as Array<{
+    ).all(...[q, q, q, q, status, status]) as Array<{
       id: string; order_number: string; status: string; subtotal: number; shipping: number; tax: number; total: number;
       payment_method: string; created_at: string; updated_at: string; user_id: string; customer_name: string; customer_email: string;
       customer_phone: string | null; item_count: number;
@@ -406,7 +406,7 @@ router.get('/stats', (_req, res) => {
        FROM users u
        WHERE u.role = 'customer' AND (? = '' OR LOWER(u.name) LIKE LOWER('%' || ? || '%') OR LOWER(u.email) LIKE LOWER('%' || ? || '%'))
        ORDER BY u.created_at DESC`
-    ).all([q, q, q]) as Array<{
+    ).all(...[q, q, q]) as Array<{
       id: string; name: string; email: string; phone: string | null; role: string; is_active: number; created_at: string;
       last_login_at: string | null; order_count: number; total_spent: number;
     }>;
@@ -441,7 +441,7 @@ router.get('/stats', (_req, res) => {
        WHERE (? = '' OR t.ticket_no LIKE '%' || ? || '%' OR LOWER(t.name) LIKE LOWER('%' || ? || '%') OR LOWER(t.email) LIKE LOWER('%' || ? || '%') OR LOWER(t.subject) LIKE LOWER('%' || ? || '%'))
        AND (? IS NULL OR t.status = ?)
        ORDER BY t.created_at DESC`
-    ).all([q, q, q, q, q, status, status]) as Array<{
+    ).all(...[q, q, q, q, q, status, status]) as Array<{
       id: string; ticket_no: string; user_id: string | null; name: string; email: string; phone: string | null; category: string;
       model: string | null; order_number: string | null; subject: string; description: string; status: string; admin_response: string | null;
       created_at: string; updated_at: string; customer_name: string | null; customer_email: string | null;
