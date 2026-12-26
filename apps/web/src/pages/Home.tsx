@@ -7,22 +7,9 @@ import { Button } from '../components/Button';
 import { ProductCard, ProductCardSkeleton } from '../components/ProductCard';
 import { SectionTitle, EmptyState, Skeleton } from '../components/Common';
 
-export interface Product {
-  id: string;
-  name: string;
-  brand: string;
-  description: string;
-  imageUrl: string;
-  isNew: boolean;
-  minPrice: number | null;
-  maxPrice: number | null;
-  stock: number;
-  status: string;
-  variantCount: number;
-  basePrice?: number | null;
-  discountPrice?: number | null;
-  variants: Array<{ id: string; storage: string; color: string; price: number; stock: number; active: boolean }>;
-}
+import type { Product } from '../data/products';
+import { staticProducts } from '../data/products';
+export type { Product } from '../data/products';
 
 export default function Home() {
   const { user } = useAuth();
@@ -36,22 +23,11 @@ export default function Home() {
 
   const fetchPage = useCallback(async () => {
     setLoading(true);
-    try {
-      const [featuredData, bestData, newData, filtersData] = await Promise.all([
-        api.get('/products?limit=8&sort=featured'),
-        api.get('/products?limit=8&sort=best_selling'),
-        api.get('/products?limit=8&newArrivals=true'),
-        api.get('/products/filters'),
-      ]);
-      setFeatured((featuredData as any).products);
-      setBestSellers((bestData as any).products);
-      setNewArrivals((newData as any).products);
-      setBrands((filtersData as any).brands);
-    } catch {
-      /* empty states handled */
-    } finally {
-      setLoading(false);
-    }
+    setFeatured(staticProducts);
+    setBestSellers(staticProducts);
+    setNewArrivals(staticProducts.filter((p) => p.isNew));
+    setBrands(['GranX']);
+    setLoading(false);
   }, []);
 
   useEffect(() => {

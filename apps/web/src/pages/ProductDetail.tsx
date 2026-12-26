@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { api, currency } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useCart } from '../lib/cart';
+import { staticProducts } from '../data/products';
 import { useToast } from '../lib/toast';
 import { Button } from '../components/Button';
 import { Input } from '../components/Input';
@@ -25,21 +26,19 @@ export default function ProductDetail() {
   useEffect(() => {
     if (!id) return;
     setLoading(true);
-    Promise.all([api.get(`/products/${id}`), api.get('/products?limit=12')])
-      .then(([prodData, catData]) => {
-        const p = (prodData as any).product;
-        setProduct(p);
-        setMainImage(p.images?.[0] || p.imageUrl);
-        const all = (catData as any).products || [];
-        setRelated(all.filter((r: any) => r.id !== p.id && r.brand === p.brand).slice(0, 4));
-        const defaultVariant = p.variants.find((v: any) => v.active && v.stock > 0) || p.variants[0];
-        if (defaultVariant) {
-          setSelectedVariant(defaultVariant);
-          setQuantity(Math.min(1, defaultVariant.stock));
-        }
-      })
-      .catch(() => setProduct(null))
-      .finally(() => setLoading(false));
+    const p = staticProducts.find((x) => x.id === id) || null;
+    setProduct(p);
+    if (p) {
+      setMainImage(p.imageUrl);
+      const all = staticProducts;
+      setRelated(all.filter((r: any) => r.id !== p.id && r.brand === p.brand).slice(0, 4));
+      const defaultVariant = p.variants.find((v: any) => v.active && v.stock > 0) || p.variants[0];
+      if (defaultVariant) {
+        setSelectedVariant(defaultVariant);
+        setQuantity(Math.min(1, defaultVariant.stock));
+      }
+    }
+    setLoading(false);
   }, [id]);
 
   const variantMatch = useCallback(

@@ -5,6 +5,7 @@ import { useAuth } from '../lib/auth';
 import { useCart } from '../lib/cart';
 import { ProductCard } from '../components/ProductCard';
 import { ProductCardSkeleton } from '../components/ProductCard';
+import { staticProducts } from '../data/products';
 import { Button } from '../components/Button';
 import { Input } from '../components/Input';
 import { SectionTitle, EmptyState, Skeleton } from '../components/Common';
@@ -67,21 +68,16 @@ export default function Catalog() {
   const fetchPage = useCallback(async () => {
     setLoading(true);
     try {
-      const [productsData, filtersData] = await Promise.all([
-        api.get(`/products?${params.toString()}`),
-        api.get('/products/filters'),
-      ]);
-      setData(productsData as any);
-      setBrands((filtersData as any).brands);
-      setStorages((filtersData as any).storages);
-      setRams((filtersData as any).rams);
-      setPriceRange((filtersData as any).priceRange);
-    } catch {
-      setData({ products: [], total: 0 });
+      setData({ products: staticProducts as any, total: staticProducts.length });
+      setBrands(['GranX']);
+      setStorages(['128 GB', '256 GB', '512 GB']);
+      setRams(['8 GB', '12 GB']);
+      const prices = staticProducts.map((p) => p.minPrice ?? 0);
+      setPriceRange({ min: Math.min(...prices), max: Math.max(...prices) });
     } finally {
       setLoading(false);
     }
-  }, [params]);
+  }, []);
 
   useEffect(() => {
     fetchPage();
