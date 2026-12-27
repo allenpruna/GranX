@@ -4,7 +4,7 @@ import { useAuth } from '../lib/auth';
 import { useCart } from '../lib/cart';
 import { ProductCard, ProductCardSkeleton } from '../components/ProductCard';
 import { SectionTitle } from '../components/Common';
-import { Carousel } from '../components/Carousel';
+import { Coverflow } from '../components/Coverflow';
 import { Reveal } from '../components/Reveal';
 
 import type { Product } from '../data/products';
@@ -193,20 +193,9 @@ export default function Home() {
             <div>
               <SectionTitle title="The lineup" subtitle="Four devices. One ecosystem." />
             </div>
-            <Link to="/catalog" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-accent hover:underline">
-              View all <span aria-hidden>→</span>
-            </Link>
           </div>
           <div className="mt-10">
-            <Carousel ariaLabel="Product lineup">
-              {featured.map((p) => (
-                <div key={p.id} className="w-[85%] shrink-0 sm:w-[60%] lg:w-[40%]">
-                  <div className="card-3d">
-                    <ProductCard product={p} onAdd={(variantId) => addVariant(p, variantId)} />
-                  </div>
-                </div>
-              ))}
-            </Carousel>
+            <Coverflow items={featured} onAdd={addVariant} />
           </div>
         </div>
       </Reveal>
