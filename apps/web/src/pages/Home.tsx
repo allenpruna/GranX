@@ -95,7 +95,7 @@ export default function Home() {
     <div className="relative">
       <section
         ref={heroRef}
-        className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden px-4 perspective lg:px-8"
+        className="relative flex min-h-[100dvh] items-center overflow-hidden px-4 perspective lg:px-8"
       >
         {/* Ambient depth layers */}
         <div
@@ -130,45 +130,47 @@ export default function Home() {
           style={{ transform: `translate3d(${mx * 30}px, ${my * 20}px, 30px) rotateX(${my * 10}deg) rotateY(${mx * 10}deg)` }}
         />
 
-        {/* Product */}
-        <div
-          className="relative z-10 flex items-center justify-center transition-transform duration-300 ease-out preserve-3d"
-          style={{
-            transform: `translate3d(${mx * 20}px, ${my * 20 - scrollY * 0.25}px, 0) rotateX(${my * -12}deg) rotateY(${mx * 12}deg)`,
-          }}
-        >
-          <img
-            src="/images/products/GranXInfinite.png"
-            alt="GranX Infinite"
-            className="w-[70vw] max-w-[520px] drop-shadow-[0_60px_80px_rgba(0,0,0,0.7)] will-change-transform"
-            loading="eager"
-            draggable={false}
-          />
-        </div>
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2">
+          {/* Text column */}
+          <div
+            className="transition-transform duration-300 ease-out"
+            style={{ transform: `translate3d(${mx * 8}px, ${my * 8 - scrollY * 0.15}px, 0)` }}
+          >
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand-accent/30 bg-brand-accent/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-accent backdrop-blur">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-accent" /> New arrival
+            </span>
+            <h1 className="mt-6 text-6xl font-bold leading-[0.95] tracking-tight text-brand-text md:text-8xl">
+              Power,
+              <br />
+              <span className="bg-gradient-to-r from-brand-accent to-brand-violet bg-clip-text text-transparent">refined.</span>
+            </h1>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-brand-muted md:text-lg">
+              The future fits in your hand. Flagship devices, authentic warranty, fast delivery.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link to="/catalog" className="btn-primary">
+                Shop Now
+              </Link>
+              <Link to="/catalog" className="btn-secondary">
+                Explore
+              </Link>
+            </div>
+          </div>
 
-        {/* Foreground content */}
-        <div
-          className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-4 text-center transition-transform duration-300 ease-out"
-          style={{ transform: `translate3d(0, ${scrollY * -0.15}px, 0)` }}
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand-accent/30 bg-brand-accent/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-accent backdrop-blur">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-accent" /> New arrival
-          </span>
-          <h1 className="mt-6 text-6xl font-bold leading-[0.95] tracking-tight text-brand-text md:text-8xl">
-            Power,
-            <br />
-            <span className="bg-gradient-to-r from-brand-accent to-brand-violet bg-clip-text text-transparent">refined.</span>
-          </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-brand-muted md:text-lg">
-            The future fits in your hand. Flagship devices, authentic warranty, fast delivery.
-          </p>
-          <div className="pointer-events-auto mt-10 flex flex-wrap justify-center gap-4">
-            <Link to="/catalog" className="btn-primary">
-              Shop Now
-            </Link>
-            <Link to="/catalog" className="btn-secondary">
-              Explore
-            </Link>
+          {/* Product column */}
+          <div
+            className="flex items-center justify-center transition-transform duration-300 ease-out preserve-3d"
+            style={{
+              transform: `translate3d(${mx * 20}px, ${my * 20 - scrollY * 0.25}px, 0) rotateX(${my * -12}deg) rotateY(${mx * 12}deg)`,
+            }}
+          >
+            <img
+              src="/images/products/GranXInfinite.png"
+              alt="GranX Infinite"
+              className="w-full max-w-[520px] drop-shadow-[0_60px_80px_rgba(0,0,0,0.7)] will-change-transform float-3d"
+              loading="eager"
+              draggable={false}
+            />
           </div>
         </div>
 
