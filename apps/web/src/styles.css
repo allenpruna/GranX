@@ -65,4 +65,34 @@
   .text-balance {
     text-wrap: balance;
   }
+  .perspective {
+    perspective: 1200px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.35s ease;
+  }
+  .card-3d:hover {
+    transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+  }
+  .glass {
+    background-color: rgba(17, 20, 25, 0.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glow {
+    box-shadow: 0 0 60px rgba(56, 225, 255, 0.18), 0 20px 50px -10px rgba(0, 0, 0, 0.55);
+  }
+  .float-3d {
+    animation: float3d 6s ease-in-out infinite;
+  }
+}
+
+@keyframes float3d {
+  0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+  50% { transform: translateY(-18px) rotateX(3deg) rotateY(-3deg); }
 }

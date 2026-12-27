@@ -108,7 +108,7 @@ export default function Home() {
             </div>
           </div>
           <div
-            className="relative flex h-[600px] w-full items-center justify-center"
+            className="relative h-[600px] w-full flex items-center justify-center perspective"
             onMouseMove={(e) => {
               const el = e.currentTarget;
               const rect = el.getBoundingClientRect();
@@ -127,7 +127,7 @@ export default function Home() {
             <img
               src="/images/products/GranXInfinite.png"
               alt="GranX Infinite"
-              className="relative z-10 w-full max-w-lg self-center drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] will-change-transform md:max-w-xl"
+              className="relative z-10 w-full max-w-lg self-center drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] will-change-transform md:max-w-xl float-3d"
               loading="eager"
               draggable={false}
             />
@@ -147,7 +147,7 @@ export default function Home() {
         <div className="mt-8">
           <Carousel ariaLabel="Featured products">
             {featured.map((p) => (
-              <div key={p.id} className="w-[85%] shrink-0 sm:w-[60%] lg:w-[40%]">
+              <div key={p.id} className="w-[85%] shrink-0 sm:w-[60%] lg:w-[40%] card-3d">
                 <ProductCard product={p} onAdd={(variantId) => addVariant(p, variantId)} />
               </div>
             ))}
@@ -161,7 +161,7 @@ export default function Home() {
           <Carousel ariaLabel="Customer reviews">
             {reviews.map((review) => (
               <div key={review.name} className="w-[85%] shrink-0 sm:w-[60%] lg:w-[40%]">
-                <div className="card flex h-full flex-col p-6">
+                <div className="card card-3d flex h-full flex-col p-6">
                   <div className="mb-3 flex items-center gap-1 text-brand-accent" aria-label={`${review.rating} out of 5 stars`}>
                     {Array.from({ length: review.rating }).map((_, i) => (
                       <span key={i}>★</span>
@@ -177,7 +177,7 @@ export default function Home() {
       </Reveal>
 
       <Reveal className="mb-20 px-4 lg:px-8">
-        <div className="rounded-3xl border border-brand-border bg-brand-black/40 p-10 text-center md:p-16">
+        <div className="glass glow rounded-3xl p-10 text-center md:p-16">
           <SectionTitle title="Spring Upgrade Event" subtitle="Trade in your current device and get credit toward a new GranX smartphone." />
           <div className="mt-8 flex justify-center">
             <Link to="/catalog" className="btn-primary">
@@ -232,7 +232,7 @@ export default function Home() {
       </Reveal>
 
       <Reveal className="px-4 pb-32 lg:px-8">
-        <div className="rounded-3xl border border-brand-accent/30 bg-gradient-to-b from-brand-accent/5 to-transparent p-12 text-center md:p-20">
+        <div className="glass glow rounded-3xl bg-gradient-to-b from-brand-accent/5 to-transparent p-12 text-center md:p-20">
           <h2 className="mb-4 text-3xl font-bold text-brand-text md:text-4xl">Ready to upgrade?</h2>
           <p className="mx-auto mb-8 max-w-xl text-brand-muted">Browse the full catalog and configure your next smartphone.</p>
           <Link to="/catalog" className="btn-primary">
